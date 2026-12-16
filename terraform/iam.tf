@@ -47,9 +47,10 @@ resource "aws_eks_access_entry" "dev_view" {
 }
 
 resource "aws_eks_access_policy_association" "dev_view" {
+ depends_on = [aws_eks_access_entry.dev_view]
   cluster_name  = aws_eks_cluster.this.name
   principal_arn = aws_iam_user.dev_view.arn
-  policy_arn    = "arn:aws:iam::aws:policy/AmazonEKSViewPolicy"
+  policy_arn    = "arn:aws:eks::aws:cluster-access-policy/AmazonEKSViewPolicy"
 
   access_scope {
     type = "cluster"
@@ -98,9 +99,10 @@ resource "aws_eks_access_entry" "github_actions" {
 }
 
 resource "aws_eks_access_policy_association" "github_actions" {
+ depends_on = [aws_eks_access_entry.github_actions]
   cluster_name  = aws_eks_cluster.this.name
   principal_arn = aws_iam_role.github_actions.arn
-  policy_arn    = "arn:aws:iam::aws:policy/AmazonEKSClusterAdminPolicy"
+  policy_arn    = "arn:aws:eks::aws:cluster-access-policy/AmazonEKSClusterAdminPolicy"
 
   access_scope {
     type = "cluster"
