@@ -1,0 +1,20 @@
+name: deploy
+on:
+  push:
+    branches: [main]
+permissions:
+  id-token: write
+  contents: read
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::471824291704:role/bedrock-github-actions
+          aws-region: us-east-1
+      - run: aws eks update-kubeconfig --name project-bedrock-cluster --region us-east-1
+      - uses: azure/setup-helm@v4
+      - run: helm upgrade --install retail helm-chart -n retail -f helm-chart/values-bedrock.yaml
+      - run: kubectl rollout status deploy/frontend -n retail
