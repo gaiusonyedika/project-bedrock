@@ -7,6 +7,9 @@ permissions:
   contents: read
 jobs:
   deploy:
+    permissions:
+      id-token: write
+      contents: read
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -14,6 +17,7 @@ jobs:
         with:
           role-to-assume: arn:aws:iam::471824291704:role/bedrock-github-actions
           aws-region: us-east-1
+          audience: sts.amazonaws.com
       - run: aws eks update-kubeconfig --name project-bedrock-cluster --region us-east-1
       - uses: azure/setup-helm@v4
       - run: helm upgrade --install retail helm-chart -n retail -f helm-chart/values-bedrock.yaml
