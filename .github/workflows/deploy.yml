@@ -54,7 +54,8 @@ jobs:
         run: |
           helm repo add eks https://aws.github.io/eks-charts
           VPC=$(aws eks describe-cluster --name project-bedrock-cluster --query cluster.resourcesVpcConfig.vpcId --output text)
-          helm upgrade --install aws-load-balancer-controller eks/aws-load-balancer-controller -n kube-system --set clusterName=project-bedrock-cluster --set region=us-east-1 --set vpcId=$VPC --set serviceAccount.create=true --set serviceAccount.name=aws-load-balancer-controller`n          kubectl rollout status deploy/aws-load-balancer-controller -n kube-system --timeout=5m
+          helm upgrade --install aws-load-balancer-controller eks/aws-load-balancer-controller -n kube-system --set clusterName=project-bedrock-cluster --set region=us-east-1 --set vpcId=$VPC --set serviceAccount.create=true --set serviceAccount.name=aws-load-balancer-controller
+                              kubectl rollout status deploy/aws-load-balancer-controller -n kube-system --timeout=5m
       - name: Deploy shop
         run: |
           REDIS=$(aws secretsmanager get-secret-value --secret-id project-bedrock/cart-redis --query SecretString --output text)
@@ -70,3 +71,5 @@ jobs:
             sleep 20
           done
           exit 1
+
+
