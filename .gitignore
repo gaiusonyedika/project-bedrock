@@ -4,5 +4,3 @@
 terraform/emulator_override.tf
 terraform/emulator.tfstate*
 .terraform-emulator/
-evidence/emulator-apply.txt
-evidence/emulator-replan.txt

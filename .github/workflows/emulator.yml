@@ -44,6 +44,7 @@ jobs:
           rm -f terraform/emulator_override.tf
           git config user.name github-actions
           git config user.email github-actions@github.com
-          git add evidence/emulator-apply.txt evidence/emulator-replan.txt || true
+          git add -f evidence/emulator-apply.txt evidence/emulator-replan.txt || true
           git commit -m "Emulator rehearsal evidence" || true
           git push || true
+
